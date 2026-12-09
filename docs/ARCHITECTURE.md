@@ -166,13 +166,13 @@ These exist because the operator key can move money on the user's behalf:
 
 ## Local chain vs Aevum testnet
 
-| | Local (verified) | Aevum testnet (pending) |
+| | Local (verified) | Aevum testnet (deployed 9 Dec 2026) |
 |---|---|---|
 | Chain | ganache, chain 44005, Shanghai hardfork | chain 44005, RPC `https://rpc-test.qday.info` |
 | Token | MockUSD8 `0x012AbC…33F4` (6 decimals, mintable) | tUSD8 `0x456569…3483` (6 decimals, EIP-2612 + EIP-3009) |
-| PayLink | `0x4c7100…DbE` | not deployed yet |
+| PayLink | `0x4c7100…DbE` | `0x57D467…7174` (block 5278635, deploy tx `0x5c2456…6508`) |
 | Explorer | none (logs + `eth_getLogs`) | `https://explorer-test.qday.info` (Blockscout; contract verification is not working there — share address + commit link instead) |
-| Gas token | ganache accounts (1,000 tQDAY each) | tQDAY, ~1 gwei; faucet: web (5/day, needs mainnet ETH/USDT) or Discord (1 tQDAY + 5 tUSD8, once per Discord account + address) |
+| Gas token | ganache accounts (1,000 tQDAY each) | tQDAY, ~1 gwei |
 | Tx type | legacy (type 0) | legacy (type 0) — the chain is Shanghai-only, no Cancun opcodes |
 
 Deploy target switch: `node scripts/deploy.mjs --network local|aevum`.

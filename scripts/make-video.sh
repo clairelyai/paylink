@@ -39,8 +39,8 @@ Stablecoin payment links for humans & AI agents
 Aevum Builder Challenge #1 · DoraHacks
 Solo entry: Claire Yao
 
-Recorded on a local Aevum-equivalent chain (44005) with test tokens.
-Real Aevum testnet deployment is pending faucet funds.
+Recorded on the Aevum testnet (chain 44005).
+PayLink: 0x57D4678286D3F666481a5579A4Cd646728759174
 EOF
 cat > "$WORK/end.txt" <<'EOF'
 PayLink
@@ -48,8 +48,8 @@ PayLink
 Code, contracts, docs and testnet proof:
 see README.md in the submission repo
 
+Contract 0x57D4678286D3F666481a5579A4Cd646728759174 · block 5278635.
 Local chain verified end-to-end (22 contract tests, 13-step live flow).
-Testnet deployment pending — deployer wallet needs tQDAY + tUSD8.
 EOF
 
 # --- title + end cards ----------------------------------------------------

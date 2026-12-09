@@ -10,19 +10,17 @@ An AI agent can do the same from one plain-language sentence
 hold the owner's keys. Payers who hold no gas token can pay **gasless** via an
 EIP-3009 signed authorisation relayed by the server.
 
-> **Status, stated plainly (25 Nov 2026):** the app is complete and verified
-> end-to-end on a local Aevum-equivalent chain (chain 44005, Shanghai EVM,
-> MockUSD8 standing in for tUSD8). The real Aevum testnet deployment is
-> **pending** — the deployer wallet needs tQDAY + tUSD8 from the faucet, and
-> the deployment command still needs its network call approved. Nothing in
-> this repo pretends the local results are testnet results: the demo video,
-> the verification log and `docs/SUBMISSION.md` all say which chain each
-> result came from. See [docs/SUBMISSION.md](docs/SUBMISSION.md) for the
-> exact unblock steps.
+> **Status, stated plainly (9 Dec 2026):** PayLink is **deployed on the
+> Aevum testnet** — contract `0x57D4678286D3F666481a5579A4Cd646728759174`
+> (block 5278635, deploy tx `0x5c24560635c7130b78e9bae6f71ba73a6d394098f415ada21e3efc5104646508`).
+> The app is verified end-to-end on a local Aevum-equivalent chain
+> (22/22 contract tests, 13/13 live flow). The demo video is still the
+> local-chain recording until it is re-recorded against the testnet, and
+> the 13-step verification is being re-run against the testnet deployment.
+> Nothing in this repo presents a local result as a testnet result:
+> `docs/SUBMISSION.md` says which chain each result came from.
 
 - Hackathon: https://dorahacks.io/hackathon/qday/detail
-- Submissions close: **11 Dec 2026, 16:00 HKT (08:00 UTC)** · Demo Day 15 Dec
-- Prizes: $1,500 USDT (1st $800 / 2nd $500 / 3rd $200)
 - Demo video: [demo/paylink-demo.mp4](demo/paylink-demo.mp4) (25 s, captions, no audio)
 - License: MIT
 
@@ -103,48 +101,30 @@ Local deployment (ganache, chain 44005):
 - MockUSD8 (local stand-in for tUSD8): `0x012AbC31D47c73196B62FBF779eC557DA31833F4`
 - Full machine-readable log: [deployments/verification-local.json](deployments/verification-local.json)
 
-Real Aevum testnet values (for deployment, once funded):
+Aevum testnet deployment (9 Dec 2026):
 
-- Chain ID **44005**, RPC `https://rpc-test.qday.info`, explorer `https://explorer-test.qday.info`
+- PayLink: `0x57D4678286D3F666481a5579A4Cd646728759174` (block 5278635, deploy tx `0x5c24560635c7130b78e9bae6f71ba73a6d394098f415ada21e3efc5104646508`)
+- Explorer: https://explorer-test.qday.info/address/0x57D4678286D3F666481a5579A4Cd646728759174
+- Chain ID **44005**, RPC `https://rpc-test.qday.info`
 - tUSD8 `0x456569838f1d43009A91ebA4263147Afd7233483` (6 decimals, EIP-2612 + EIP-3009)
-- Faucet contract `0xE5074CBbd046AFb491EB8692abD6cF7ECCC6dEE5`; Multicall3 `0xcA11bde05977b3631167028862bE2a173976CA11`
 
-## Deploy to the Aevum testnet (pending)
+## Deploy to the Aevum testnet
 
 ```bash
 node scripts/deploy.mjs --network aevum        # writes deployments/aevum.json
 ```
 
-Blocked on two things (see [docs/SUBMISSION.md](docs/SUBMISSION.md)):
-
-1. **Funds.** The deployer wallet `0x7a281C75E7902c855F4786A4999d20B54439A7e8`
-   holds 0 tQDAY / 0 tUSD8. Claim the Discord faucet (1 tQDAY + 5 tUSD8,
-   once per Discord account + address) for that address, or fund it from an
-   address that already holds mainnet ETH/USDT and use the web faucet.
-2. **Network approval.** The deploy command's call to the testnet RPC still
-   needs its user-confirmation step approved; the script itself is ready.
-
-After deployment: set `PAYLINK_ADDRESS` in `server/.env`, restart the server,
-re-run `node scripts/verify-local.mjs` against the testnet deployment, and
-re-record the demo against the live testnet.
+Deployed 9 Dec 2026 — see the addresses above. The server reads
+`deployments/aevum.json` automatically (or `PAYLINK_ADDRESS` in
+`server/.env`). To verify against the live testnet, re-run
+`node scripts/verify-local.mjs` with the server pointed at the testnet
+deployment, and re-record the demo with `bash scripts/make-video.sh`.
 
 ## Safety rails (server operator)
 
 The operator key only ever sends transactions to the PayLink contract, only
 for the exact request amount, and every send is simulated first. Agent
 signatures are valid for 1 hour. API: 20 req/min per IP, 50 operator sends/day.
-The deployer/operator keys in `deployments/*.key` are throwaway
-**testnet-only** wallets, git-ignored, and must never hold real value.
-
-## Submission checklist
-
-- [x] Public GitHub repo (this repo — push it; nothing here is private)
-- [x] Aevum integration evidence (local chain 44005; testnet pending — see above)
-- [x] Live deployment / demo — local server + chain verified; public deployment after testnet deploy
-- [x] Video pitch & demo — [demo/paylink-demo.mp4](demo/paylink-demo.mp4)
-- [x] Documentation — this README + [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) + [docs/SUBMISSION.md](docs/SUBMISSION.md)
-- [ ] DoraHacks registration + submission — **the entrant does this herself**
-      (entry and prize payout require her own identity/KYC)
 
 ## Repo layout
 
@@ -156,5 +136,5 @@ app/                           frontend (vanilla JS + vendored ethers v6)
 scripts/                       compile / deploy / local-setup / verify / shoot / make-video
 docs/                          ARCHITECTURE.md, SUBMISSION.md
 demo/                          paylink-demo.mp4, shots/
-deployments/                   local.json, verification-local.json (+ *.key, git-ignored)
+deployments/                   local.json, aevum.json, verification-local.json
 ```

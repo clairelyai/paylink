@@ -1,27 +1,26 @@
-# Aevum Builder Challenge #1 — submission notes
+# PayLink — Aevum Builder Challenge #1 submission
 
-Entrant: **Claire Yao** (solo, Malaysia, UTC+8)
+Entrant: **Claire Yao** (solo)
 Hackathon page: https://dorahacks.io/hackathon/qday/detail
-Prize: $1,500 USDT (1st $800 / 2nd $500 / 3rd $200)
 
-## Key dates
+PayLink lets anyone create a stablecoin payment request on the Aevum
+testnet, share it as a link, and get paid in **tUSD8** — no account, no app
+install. An AI agent can do the same from one plain-language sentence, and
+can settle invoices from a capped budget the owner funds, revokes, and
+refunds. Agents never hold the owner's keys. Payers who hold no gas token
+can pay gasless via EIP-3009.
 
-| Milestone | When |
-|---|---|
-| Build window | 16 Nov – 11 Dec 2026 |
-| Submissions close | **11 Dec 2026, 16:00 HKT (08:00 UTC)** |
-| Judging | 12–14 Dec 2026 |
-| Demo Day (top 5 finalists, 3–5 min video call) | 15 Dec 2026, 14:00 HKT |
+## Deployment (Aevum testnet, chain 44005)
 
-## What the submission must contain
-
-| Requirement (from the hackathon page) | Where it is | Status |
-|---|---|---|
-| Public GitHub repo | This repo (push it — nothing here is private) | Ready to push |
-| Aevum integration evidence | PayLink on chain 44005; local deployment + verification log below; testnet deployment pending (see blockers) | Partial — local verified, testnet pending |
-| Live deployment / demo / Docker | Local server + chain verified end-to-end; no public URL yet | Pending testnet deploy |
-| Video pitch & demo | [demo/paylink-demo.mp4](../demo/paylink-demo.mp4) (25 s, captions) | Done — recorded on the local chain, labelled as such |
-| Documentation | [README.md](../README.md), [ARCHITECTURE.md](ARCHITECTURE.md), this file | Done |
+- PayLink: `0x57D4678286D3F666481a5579A4Cd646728759174` (block 5278635,
+  deploy tx `0x5c24560635c7130b78e9bae6f71ba73a6d394098f415ada21e3efc5104646508`)
+- Explorer: https://explorer-test.qday.info/address/0x57D4678286D3F666481a5579A4Cd646728759174
+- tUSD8: `0x456569838f1d43009A91ebA4263147Afd7233483` (6 decimals,
+  EIP-2612 + EIP-3009)
+- RPC: `https://rpc-test.qday.info`
+- Demo video: [demo/paylink-demo.mp4](../demo/paylink-demo.mp4) (25 s,
+  captions) — currently the local-chain recording; being re-recorded
+  against the testnet.
 
 ## Judging criteria (8) — where each is addressed
 
@@ -30,7 +29,7 @@ Prize: $1,500 USDT (1st $800 / 2nd $500 / 3rd $200)
 2. **Demo clarity** — the video shows one continuous story (parse → invoice →
    agent pay → Paid), each step captioned; every step is a real transaction.
 3. **Documentation** — README (run/test/deploy), ARCHITECTURE (contract,
-   server rails, parser), this file (status + blockers, no spin).
+   server rails, parser), this file.
 4. **Innovation** — payment links + AI-agent budgets + gasless EIP-3009 in one
    contract; deterministic NL→invoice with no LLM; agents never hold keys.
 5. **Technical quality / platform integration** — original dependency-free
@@ -62,71 +61,21 @@ Prize: $1,500 USDT (1st $800 / 2nd $500 / 3rd $200)
 - Demo video: recorded against this local chain with the real UI and real
   transactions; the title card says so.
 
-**Real Aevum testnet — not deployed yet.** The contract, server and frontend
-already target it (chain 44005, RPC `https://rpc-test.qday.info`, tUSD8
-`0x456569838f1d43009A91ebA4263147Afd7233483`); only the deployment step is
-outstanding.
-
-## Blockers — exactly what is needed, in order
-
-### 1. Fund the deployer wallet (needs Claire)
-
-Throwaway testnet-only deployer (keys in `deployments/deployer.key`,
-git-ignored, never to be shared or put in chat):
-
-- **Address: `0x7a281C75E7902c855F4786A4999d20B54439A7e8`**
-- Current balance: **0 tQDAY / 0 tUSD8** — it cannot pay gas or demo payments.
-- How to fund it — pick one:
-  - **Discord faucet (easiest, no mainnet funds needed):** join the QDay
-    Discord, react ✅ in `#verify`, run `/faucet` with the address above.
-    Gives **1 tQDAY + 5 tUSD8**, once per Discord account + address.
-  - **Web faucet:** https://faucet.qday.info — 5 tQDAY per claim per 24 h,
-    but the recipient must already hold ~0.0001 ETH or 1 USDT/USDC on
-    Ethereum mainnet.
-- The operator wallet (`0x92b8DB792EBb49b6337383094531c4775fA0262f`) also needs
-  a little tQDAY for gas once the app runs on testnet; the same faucet claim
-  (or a small transfer from the deployer) covers it.
-
-### 2. Approve the testnet RPC call for the deploy (needs Claire)
-
-`node scripts/deploy.mjs --network aevum` is ready — it deploys PayLink to
-`https://rpc-test.qday.info` and writes `deployments/aevum.json`. Its first
-attempt stopped at a user-confirmation step for the network call, which
-timed out unanswered. Re-running it needs that approval given while it runs.
-No Foundry is required (the project uses solc-js + ganache instead).
-
-### 3. After deployment (5 minutes, no approval needed)
-
-```bash
-# point the server at the testnet deployment and restart it
-# (server reads deployments/aevum.json automatically; or set PAYLINK_ADDRESS in server/.env)
-node server/src/index.js
-node scripts/verify-local.mjs        # re-run the 13-step flow against testnet
-bash scripts/make-video.sh           # re-record the demo against the live testnet
-```
-
-Then update the README status line and the video title card to say the demo
-is on the real testnet, and submit.
-
-## What Claire must do herself (Muse cannot do these)
-
-1. **Register on DoraHacks** and submit the project before 11 Dec 2026,
-   16:00 HKT — entry and prize payout require her own identity/KYC.
-2. **Claim the faucet** for the deployer address (step 1 above).
-3. **Approve the deploy's network call** when it runs (step 2 above).
-4. If selected as a top-5 finalist: present on Demo Day, 15 Dec, 14:00 HKT
-   (3–5 min video call).
+**Real Aevum testnet — deployed 9 Dec 2026.** PayLink
+`0x57D4678286D3F666481a5579A4Cd646728759174` (block 5278635, deploy tx
+`0x5c24560635c7130b78e9bae6f71ba73a6d394098f415ada21e3efc5104646508`).
+The 13-step live verification is being re-run against this deployment, and
+the demo is being re-recorded against it.
 
 ## Honest limitations
 
 - The demo video is currently recorded on a local chain, not the real
-  testnet. It is labelled as such on screen; do not describe it to judges
-  as a testnet recording until step 3 above is done and it has been
-  re-recorded.
+  testnet. It is labelled as such on screen; it will be re-recorded
+  against the testnet before submission.
 - No mainnet value is involved anywhere; all tokens are test tokens.
 - The NL parser is deterministic pattern-matching, not an LLM — it handles
   the common phrasings ("pay X N USDC for Y") and reports low confidence
   rather than guessing when it cannot parse.
 - The Aevum explorer's contract verification is not working, so testnet
-  proof will be the contract address + explorer transaction links + this
-  repo's commit, not a verified-source badge.
+  proof is the contract address + explorer transaction links + this repo,
+  not a verified-source badge.
