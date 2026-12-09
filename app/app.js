@@ -23,6 +23,10 @@
   let account = null;
   let link = null; // PayLink contract (signer)
   let linkRead = null; // PayLink contract (read-only provider)
+
+  // Share links point at the public demo when the server runs against the
+  // testnet (config.shareBase); otherwise the page's own origin.
+  const shareBase = () => (config && config.shareBase) || location.origin;
   let token = null; // tUSD8 (signer)
   let currentPayId = null;
 
@@ -193,7 +197,7 @@
       const ev = rc.logs.map((l) => { try { return link.interface.parseLog(l); } catch { return null; } })
         .find((e) => e && e.name === "RequestCreated");
       const id = ev.args.id;
-      const linkUrl = `${location.origin}${location.pathname}#/pay/${id}`;
+      const linkUrl = `${shareBase()}${location.pathname}#/pay/${id}`;
       setResult(
         "createResult",
         `✅ Payment link created\nID: ${id}\nAmount: ${amount} tUSD8 → ${short(payee)}\n` +
@@ -364,7 +368,7 @@
       setResult(
         "agentResult",
         `✅ Invoice created on-chain\nID: ${res.id}\nPayee: ${res.payee}\nAmount: ${(Number(res.amount) / 1e6).toString()} tUSD8\n` +
-        `Memo: ${res.memo || "(none)"}\nLink: ${location.origin}${location.pathname}#/pay/${res.id}\nTx: ${txLink(res.txHash)}`
+        `Memo: ${res.memo || "(none)"}\nLink: ${shareBase()}${location.pathname}#/pay/${res.id}\nTx: ${txLink(res.txHash)}`
       );
     } catch (e) {
       setResult("agentResult", "❌ " + e.message);

@@ -41,6 +41,11 @@ const TUSD8 = process.env.TUSD8_ADDRESS || "0x456569838f1d43009A91ebA4263147Afd7
 const EXPLORER = "https://explorer-test.qday.info";
 const DAILY_CAP = Number(process.env.RELAYER_DAILY_CAP || 50); // max relayed txs/day
 
+// Share links: on the public testnet the link a payer opens should be the
+// public demo, not this server's own origin (useless to anyone else).
+// Override with SHARE_BASE; local chains fall back to location.origin.
+const SHARE_BASE = process.env.SHARE_BASE || (RPC_URL === "https://rpc-test.qday.info" ? "https://paylink-bbr.pages.dev" : null);
+
 // PayLink address: env wins, else deployments/<network>.json, else unset.
 function loadPayLinkAddress() {
   if (process.env.PAYLINK_ADDRESS) return process.env.PAYLINK_ADDRESS;
@@ -221,6 +226,7 @@ const server = http.createServer(async (req, res) => {
         payLink: PAYLINK_ADDRESS,
         token: TUSD8,
         tokenDecimals: 6,
+        shareBase: SHARE_BASE,
         operator: operator ? operator.address : null,
       });
     }
