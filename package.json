@@ -1,0 +1,27 @@
+{
+  "dependencies": {
+    "ethers": "^6.13.2",
+    "ganache": "^7.9.2",
+    "solc": "^0.8.26"
+  },
+  "description": "PayLink — stablecoin payment links for humans and AI agents on QDay Aevum testnet. Aevum Builder Challenge #1.",
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "name": "paylink",
+  "private": true,
+  "scripts": {
+    "compile": "node scripts/compile.mjs",
+    "deploy:aevum": "node scripts/deploy.mjs --network aevum",
+    "deploy:local": "node scripts/deploy.mjs --network local",
+    "dev": "node server/src/index.js",
+    "start": "node server/src/index.js",
+    "test": "node contracts/test/paylink.test.mjs"
+  },
+  "type": "module",
+  "version": "1.0.0",
+  "devDependencies": {
+    "puppeteer-core": "^25.18.1"
+  }
+}

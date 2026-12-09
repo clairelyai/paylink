@@ -1,0 +1,14 @@
+{
+  "network": "local",
+  "chainId": 44005,
+  "rpc": "http://127.0.0.1:8545",
+  "payLink": "0x4c7100f7Aa1d5c49389611355367B7e67F51cDbE",
+  "token": "0x012AbC31D47c73196B62FBF779eC557DA31833F4",
+  "tokenNote": "MockUSD8 (local stand-in for tUSD8)",
+  "deployTx": "0x4cef148608c4c329260e9655be0d7d6e0ff9c63905773ce6ab46522e58aba9d8",
+  "deployer": "0xE2e983125917f371040086cF08DD2A4f625b3dA3",
+  "deployerKeyAddress": "0x7a281C75E7902c855F4786A4999d20B54439A7e8",
+  "operatorAddress": "0x92b8DB792EBb49b6337383094531c4775fA0262f",
+  "blockNumber": 4,
+  "deployedAt": "2026-11-25T13:43:42.631Z"
+}

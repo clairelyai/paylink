@@ -1,0 +1,1 @@
+An agent types plain language — the server parses it (deterministic, no LLM)

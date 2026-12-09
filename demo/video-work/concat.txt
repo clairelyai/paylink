@@ -1,0 +1,8 @@
+file '/home/hatch/workspace/dorahacks/aevum/demo/video-work/title.mp4'
+file '/home/hatch/workspace/dorahacks/aevum/demo/video-work/seg1.mp4'
+file '/home/hatch/workspace/dorahacks/aevum/demo/video-work/seg2.mp4'
+file '/home/hatch/workspace/dorahacks/aevum/demo/video-work/seg3.mp4'
+file '/home/hatch/workspace/dorahacks/aevum/demo/video-work/seg4.mp4'
+file '/home/hatch/workspace/dorahacks/aevum/demo/video-work/seg5.mp4'
+file '/home/hatch/workspace/dorahacks/aevum/demo/video-work/seg6.mp4'
+file '/home/hatch/workspace/dorahacks/aevum/demo/video-work/end.mp4'

@@ -1,0 +1,7 @@
+PayLink
+
+Code, contracts, docs and testnet proof:
+see README.md in the submission repo
+
+Local chain verified end-to-end (22 contract tests, 13-step live flow).
+Testnet deployment pending — deployer wallet needs tQDAY + tUSD8.

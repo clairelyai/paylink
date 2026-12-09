@@ -1,0 +1,9 @@
+PayLink
+
+Stablecoin payment links for humans & AI agents
+
+Aevum Builder Challenge #1 · DoraHacks
+Solo entry: Claire Yao
+
+Recorded on a local Aevum-equivalent chain (44005) with test tokens.
+Real Aevum testnet deployment is pending faucet funds.

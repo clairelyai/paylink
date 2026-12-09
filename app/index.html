@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PayLink — Stablecoin payment links for humans &amp; AI agents on Aevum</title>
+<link rel="stylesheet" href="styles.css" />
+<script src="vendor/ethers.umd.min.js"></script>
+<script>
+  // Fallback to CDN if the vendored ethers bundle is missing.
+  if (!window.ethers) {
+    document.write('<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.2/dist/ethers.umd.min.js"><\/script>');
+  }
+</script>
+<script src="paylink-abi.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">⛓️ PayLink</span>
+    <span class="tag">Stablecoin payment links for humans &amp; AI agents · Aevum testnet</span>
+  </div>
+  <div class="wallet">
+    <span id="netBadge" class="badge">not connected</span>
+    <button id="addNetworkBtn" class="btn ghost">Add Aevum network</button>
+    <button id="connectBtn" class="btn primary">Connect wallet</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Send a payment link. Get paid in tUSD8.</h1>
+    <p>
+      Create a payment request on Aevum testnet, share the link, and anyone can settle it
+      in stablecoin — or let an AI agent pay it inside a spending cap you control.
+      No accounts. Test tokens only.
+    </p>
+    <div id="configLine" class="config">Loading network config…</div>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="create">Create link</button>
+    <button class="tab" data-tab="pay">Pay a link</button>
+    <button class="tab" data-tab="mine">My links</button>
+    <button class="tab" data-tab="agent">Agent console</button>
+  </nav>
+
+  <!-- CREATE -->
+  <section id="tab-create" class="panel">
+    <h2>Create a payment link</h2>
+    <label>Payee (who gets paid)
+      <input id="createPayee" type="text" placeholder="0x… (defaults to your wallet)" />
+    </label>
+    <label>Amount (tUSD8)
+      <input id="createAmount" type="number" min="0" step="0.000001" placeholder="50" />
+    </label>
+    <label>Designated payer (optional — leave empty for anyone)
+      <input id="createPayer" type="text" placeholder="0x… or a registered name like alice" />
+    </label>
+    <label>Expires in (hours, 0 = never)
+      <input id="createExpiry" type="number" min="0" step="1" value="24" />
+    </label>
+    <label>Memo
+      <input id="createMemo" type="text" placeholder="Design work — invoice #42" maxlength="200" />
+    </label>
+    <button id="createBtn" class="btn primary">Create payment link</button>
+    <div id="createResult" class="result"></div>
+  </section>
+
+  <!-- PAY -->
+  <section id="tab-pay" class="panel hidden">
+    <h2>Pay a link</h2>
+    <label>Request ID
+      <input id="payId" type="text" placeholder="0x… request id (or open a shared link)" />
+    </label>
+    <button id="loadBtn" class="btn">Load request</button>
+    <div id="payDetail" class="result"></div>
+    <div id="payActions" class="actions hidden">
+      <button id="approvePayBtn" class="btn primary">1 · Approve tUSD8</button>
+      <button id="payBtn" class="btn primary">2 · Pay now</button>
+      <button id="gaslessBtn" class="btn ghost">Pay gasless (sign, no tQDAY needed)</button>
+    </div>
+    <div id="payResult" class="result"></div>
+  </section>
+
+  <!-- MY LINKS -->
+  <section id="tab-mine" class="panel hidden">
+    <h2>My links</h2>
+    <p class="muted">Requests you created, requests to you, and requests you can pay. Read from PayLink events on Aevum testnet.</p>
+    <button id="refreshMineBtn" class="btn">Refresh</button>
+    <div id="mineList" class="list"></div>
+  </section>
+
+  <!-- AGENT -->
+  <section id="tab-agent" class="panel hidden">
+    <h2>Agent console</h2>
+    <p class="muted">
+      Type a payment instruction in plain language. The server parses it (no LLM, fully
+      deterministic), resolves registered names on-chain, and creates the invoice on Aevum.
+      Agents never hold your keys: fund an agent budget with a per-payment cap and an expiry,
+      revoke it any time.
+    </p>
+    <label>Instruction
+      <input id="agentText" type="text" placeholder='pay Alice 50 USDC for design work' />
+    </label>
+    <div class="row">
+      <button id="parseBtn" class="btn">Parse only</button>
+      <button id="invoiceBtn" class="btn primary">Parse + create invoice on-chain</button>
+    </div>
+    <div id="agentResult" class="result"></div>
+
+    <h3>Agent budget (spending cap)</h3>
+    <label>Agent address
+      <input id="budgetAgent" type="text" placeholder="0x… agent address" />
+    </label>
+    <div class="row">
+      <label class="grow">Fund amount (tUSD8)
+        <input id="budgetAmount" type="number" min="0" step="0.000001" placeholder="100" />
+      </label>
+      <label class="grow">Per-payment cap (tUSD8)
+        <input id="budgetCap" type="number" min="0" step="0.000001" placeholder="30" />
+      </label>
+      <label class="grow">Valid for (hours)
+        <input id="budgetHours" type="number" min="1" step="1" value="24" />
+      </label>
+    </div>
+    <div class="row">
+      <button id="fundBudgetBtn" class="btn primary">Fund agent budget</button>
+      <button id="revokeBudgetBtn" class="btn danger">Revoke + refund</button>
+    </div>
+    <div id="budgetResult" class="result"></div>
+
+    <h3>Run an agent payment</h3>
+    <p class="muted">Executes <code>agentPay</code> through the server relayer — the agent never signs with your key.</p>
+    <label>Request ID
+      <input id="agentPayId" type="text" placeholder="0x… request id" />
+    </label>
+    <label>Budget owner
+      <input id="agentPayOwner" type="text" placeholder="0x… who funded the budget" />
+    </label>
+    <label>Agent address
+      <input id="agentPayAgent" type="text" placeholder="0x… agent address" />
+    </label>
+    <button id="agentPayBtn" class="btn primary">Pay from agent budget</button>
+    <div id="agentPayResult" class="result"></div>
+  </section>
+</main>
+
+<footer>
+  <p>
+    PayLink · Aevum Builder Challenge #1 (QDay) · Aevum testnet (chain 44005) ·
+    tUSD8 <code>0x4565…3483</code> · Test tokens only, no real value.
+    Contract source is open and linked from the README.
+  </p>
+</footer>
+
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

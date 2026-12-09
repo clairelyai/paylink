@@ -1,0 +1,61 @@
+{
+  "chain": "local 44005 (ganache, Shanghai)",
+  "payLink": "0x4c7100f7Aa1d5c49389611355367B7e67F51cDbE",
+  "token": "0x012AbC31D47c73196B62FBF779eC557DA31833F4",
+  "steps": {
+    "names registered (alice, bob)": {
+      "ok": true,
+      "detail": ""
+    },
+    "parse: \"pay Alice 50 USDC for design work\"": {
+      "ok": true,
+      "detail": "{\"amount\":\"50\",\"payee\":null,\"payeeName\":\"alice\",\"memo\":\"design work\"}"
+    },
+    "parse: \"send 25.5 tUSD8 to 0xE2e983125917f371040086cF08DD2A4f625b3dA3 for invoice #12\"": {
+      "ok": true,
+      "detail": "{\"amount\":\"25.5\",\"payee\":\"0xE2e983125917f371040086cF08DD2A4f625b3dA3\",\"payeeName\":null,\"memo\":\"invoice #12\"}"
+    },
+    "parse: \"pay bob 10 usd\"": {
+      "ok": true,
+      "detail": "{\"amount\":\"10\",\"payee\":null,\"payeeName\":\"bob\",\"memo\":\"bob\"}"
+    },
+    "agent budget funded (100, cap 30)": {
+      "ok": true,
+      "detail": "tx 0xf42669daba364a76d7fa1b913c1c511900dfd70e3aef49a5c66f0b2634c37d95"
+    },
+    "agent invoice created (25 to Alice)": {
+      "ok": true,
+      "detail": "id 0xfe05927ca625e54f… tx 0x48ddece44ba0aad3…"
+    },
+    "agentPay executed from budget": {
+      "ok": true,
+      "detail": "tx 0xaf087cd7b015307655bef33eaeb9b491d54d490dc21400f5b8be0dcb2ebdbca9"
+    },
+    "request 1 status Paid": {
+      "ok": true,
+      "detail": "status=Paid"
+    },
+    "direct pay settled (Bob +50)": {
+      "ok": true,
+      "detail": "tx 0xea9a54a69d7b90fc47076c2bbdda74640f8465b6d468dcd6b1212f20cbae8968"
+    },
+    "request 2 status Paid": {
+      "ok": true,
+      "detail": ""
+    },
+    "gasless relay executed": {
+      "ok": true,
+      "detail": "tx 0x336a09f6d19507a402b392c15314e014aedb14a110e3fc0631a0de6a9bc1048b"
+    },
+    "request 3 status Paid": {
+      "ok": true,
+      "detail": ""
+    },
+    "list requests": {
+      "ok": true,
+      "detail": "11 requests"
+    }
+  },
+  "failed": 0,
+  "at": "2026-11-25T14:04:26.963Z"
+}

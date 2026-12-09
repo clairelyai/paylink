@@ -1,0 +1,12 @@
+{
+  "network": "aevum",
+  "chainId": 44005,
+  "rpc": "https://rpc-test.qday.info",
+  "payLink": "0x57D4678286D3F666481a5579A4Cd646728759174",
+  "token": "0x456569838f1d43009A91ebA4263147Afd7233483",
+  "deployTx": "0x5c24560635c7130b78e9bae6f71ba73a6d394098f415ada21e3efc5104646508",
+  "deployer": "0x7a281C75E7902c855F4786A4999d20B54439A7e8",
+  "blockNumber": 5278635,
+  "explorer": "https://explorer-test.qday.info/address/0x57D4678286D3F666481a5579A4Cd646728759174",
+  "deployedAt": "2026-12-09T11:40:17.286Z"
+}
