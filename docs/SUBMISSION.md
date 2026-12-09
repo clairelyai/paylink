@@ -60,9 +60,17 @@ can pay gasless via EIP-3009.
 - Demo video: recorded against this local chain with the real UI and real
   transactions; the title card says so.
 
-**Real Aevum testnet — deployed 9 Dec 2026.** PayLink
-`0x57D4678286D3F666481a5579A4Cd646728759174` (block 5278635, deploy tx
+**Real Aevum testnet — deployed 9 Dec 2026, verified the same evening.**
+PayLink `0x57D4678286D3F666481a5579A4Cd646728759174` (block 5278635, deploy tx
 `0x5c24560635c7130b78e9bae6f71ba73a6d394098f415ada21e3efc5104646508`).
+The 13-step live flow (`node scripts/verify-aevum.mjs`, amounts scaled to the
+5 tUSD8 faucet drip: budget 2 / cap 1, invoices 0.5) passed **12 of 13**:
+names, NL parse ×3, agent budget, agent invoice + agentPay, direct pay,
+gasless EIP-3009 relay, all three requests Paid on-chain
+([deployments/verification-aevum.json](../deployments/verification-aevum.json)).
+The one failure is the dashboard list: `/api/requests` scans the full chain
+history from block 0 and did not finish within 240 s on testnet; the three
+requests are confirmed Paid by direct on-chain query instead.
 
 ## Honest limitations
 

@@ -13,8 +13,11 @@ EIP-3009 signed authorisation relayed by the server.
 > **Status (9 Dec 2026):** PayLink is **deployed on the Aevum testnet** —
 > contract `0x57D4678286D3F666481a5579A4Cd646728759174` (block 5278635,
 > deploy tx `0x5c24560635c7130b78e9bae6f71ba73a6d394098f415ada21e3efc5104646508`).
-> Verified end-to-end on a local Aevum-equivalent chain (22/22 contract
-> tests, 13/13 live flow). Details: [docs/SUBMISSION.md](docs/SUBMISSION.md).
+> Verified end-to-end on the testnet the same evening: 12 of 13 live-flow
+> steps passed (the dashboard list endpoint timed out — it scans the full
+> chain history; the three requests are confirmed Paid on-chain).
+> Local chain: 22/22 contract tests, 13/13 live flow.
+> Details: [docs/SUBMISSION.md](docs/SUBMISSION.md).
 
 - Hackathon: https://dorahacks.io/hackathon/qday/detail
 - Demo video: [demo/paylink-demo.mp4](demo/paylink-demo.mp4) (25 s, captions, no audio)
@@ -74,9 +77,18 @@ node server/src/index.js
 ```bash
 node contracts/test/paylink.test.mjs   # 22 contract tests (ganache) — all passing
 node scripts/verify-local.mjs         # 13-step live flow against server+chain — all passing
+node scripts/verify-aevum.mjs         # 13-step live flow against the real testnet — 12/13 (list endpoint timeout)
 node scripts/shoot.mjs               # re-captures the 6 demo screenshots
 bash scripts/make-video.sh           # rebuilds demo/paylink-demo.mp4 from the shots
 ```
+
+Latest verified run (9 Dec 2026, Aevum testnet 44005):
+
+| Check | Result |
+|---|---|
+| Live flow (13 steps, amounts scaled: budget 2 / cap 1, invoices 0.5) | 12/13 pass — names, parse ×3, budget, agent invoice + agentPay, direct pay, gasless relay, 3 requests Paid |
+| List via API | FAIL — `/api/requests` timed out after 240 s (full-history scan from block 0); on-chain count confirms 3 requests, all Paid |
+| Full log | [deployments/verification-aevum.json](deployments/verification-aevum.json) |
 
 Latest verified run (25 Nov 2026, local chain 44005):
 
@@ -130,5 +142,5 @@ app/                           frontend (vanilla JS + vendored ethers v6)
 scripts/                       compile / deploy / local-setup / verify / shoot / make-video
 docs/                          ARCHITECTURE.md, SUBMISSION.md
 demo/                          paylink-demo.mp4, shots/
-deployments/                   local.json, aevum.json, verification-local.json
+deployments/                   local.json, aevum.json, verification-local.json, verification-aevum.json
 ```

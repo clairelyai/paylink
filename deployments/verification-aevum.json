@@ -1,0 +1,132 @@
+{
+  "chain": "aevum testnet 44005",
+  "payLink": "0x57D4678286D3F666481a5579A4Cd646728759174",
+  "token": "0x456569838f1d43009A91ebA4263147Afd7233483",
+  "deployTx": "0x5c24560635c7130b78e9bae6f71ba73a6d394098f415ada21e3efc5104646508",
+  "deployBlock": 5278635,
+  "funder": "0x7a281C75E7902c855F4786A4999d20B54439A7e8",
+  "operator": "0x92b8DB792EBb49b6337383094531c4775fA0262f",
+  "amounts": {
+    "budget": "2",
+    "cap": "1",
+    "invoice1": "0.5",
+    "directPay": "0.5",
+    "gasless": "0.5"
+  },
+  "startBalances": {
+    "funderTQDAY": "998327917000000000",
+    "operatorTQDAY": "0",
+    "funderTUSD8": "5000000",
+    "operatorTUSD8": "0"
+  },
+  "endBalances": {
+    "funderTQDAY": "897793726000000000",
+    "operatorTQDAY": "99236089000000000",
+    "funderTUSD8": "2500000",
+    "operatorTUSD8": "1000000"
+  },
+  "requests": [
+    {
+      "id": "0xef79ba6d5d5566d280c4bdb364e4fc7a72f490ad07a36198248cdc0c3efdb03e",
+      "creator": "0x92b8DB792EBb49b6337383094531c4775fA0262f",
+      "payee": "0x7a281C75E7902c855F4786A4999d20B54439A7e8",
+      "amount": "500000",
+      "amountDisplay": "0.5",
+      "status": 1,
+      "statusLabel": "Paid",
+      "createdTx": "0xb3fac3cfa58e219accd98ac5fe6339db44d131592552cda34a6e8aac7f9de17a",
+      "blockNumber": 5282263
+    },
+    {
+      "id": "0xe073898db0c527253ab9231f3053015161b6bef1eae6344816b0c7f7fc46e1c9",
+      "creator": "0x92b8DB792EBb49b6337383094531c4775fA0262f",
+      "payee": "0x92b8DB792EBb49b6337383094531c4775fA0262f",
+      "amount": "500000",
+      "amountDisplay": "0.5",
+      "status": 1,
+      "statusLabel": "Paid",
+      "createdTx": "0x47bbd1dd25800a0a367bcf206729365dd2e573fe8c342f1a59ca70d2708a64c8",
+      "blockNumber": 5282278
+    },
+    {
+      "id": "0xa014af1bd55fcae77aeaa052058382986bc2f57383fa8b7b5eb8aacec4ae01ee",
+      "creator": "0x92b8DB792EBb49b6337383094531c4775fA0262f",
+      "payee": "0x92b8DB792EBb49b6337383094531c4775fA0262f",
+      "amount": "500000",
+      "amountDisplay": "0.5",
+      "status": 1,
+      "statusLabel": "Paid",
+      "createdTx": "0x30354a6a0bd43135966a2b77ef02e0e6f96584e4d9337b0c84db4786986b9d47",
+      "blockNumber": 5282306
+    }
+  ],
+  "steps": {
+    "setup: operator funded with 0.1 tQDAY": {
+      "ok": true,
+      "detail": "tx 0x69cee32ec21cdc71820b404567d1813ed4fd96da0a3f0c6e9cd5d3dc9341dc4c"
+    },
+    "names registered (alice, bob)": {
+      "ok": true,
+      "detail": ""
+    },
+    "parse: \"pay Alice 50 USDC for design work\"": {
+      "ok": true,
+      "detail": "{\"amount\":\"50\",\"payee\":null,\"payeeName\":\"alice\",\"memo\":\"design work\"}"
+    },
+    "parse: \"send 25.5 tUSD8 to 0xE2e983125917f371040086cF08DD2A4f625b3dA3 for invoice #12\"": {
+      "ok": true,
+      "detail": "{\"amount\":\"25.5\",\"payee\":\"0xE2e983125917f371040086cF08DD2A4f625b3dA3\",\"payeeName\":null,\"memo\":\"invoice #12\"}"
+    },
+    "parse: \"pay bob 10 usd\"": {
+      "ok": true,
+      "detail": "{\"amount\":\"10\",\"payee\":null,\"payeeName\":\"bob\",\"memo\":\"bob\"}"
+    },
+    "agent budget funded (2, cap 1)": {
+      "ok": true,
+      "detail": "topped up 2 tx 0xb8bb0494ac2c4251a94d7583945e8e0c64836dad13964a1eebea51b8bbda1ac3"
+    },
+    "agent invoice created (0.5 to Alice)": {
+      "ok": true,
+      "detail": "id 0xef79ba6d5d5566d280c4bdb364e4fc7a72f490ad07a36198248cdc0c3efdb03e tx 0xb3fac3cfa58e219accd98ac5fe6339db44d131592552cda34a6e8aac7f9de17a"
+    },
+    "agentPay executed from budget": {
+      "ok": true,
+      "detail": "tx 0xf3064e02f9d56309568696743b6da1c864fff5112a54152fde426f19312985a8"
+    },
+    "request 1 status Paid": {
+      "ok": true,
+      "detail": "status=Paid"
+    },
+    "direct pay settled (Bob +0.5)": {
+      "ok": true,
+      "detail": "tx 0x06e649cb22a130677880a8b908b3b97672a92e2518317e265ca554c8e44d9b3b"
+    },
+    "request 2 status Paid": {
+      "ok": true,
+      "detail": ""
+    },
+    "gasless relay executed": {
+      "ok": true,
+      "detail": "tx 0xbb59cbb617ea2c99333a15460313118c2691bb72c66a55aa8f6fa26e0ca30f78"
+    },
+    "request 3 status Paid": {
+      "ok": true,
+      "detail": ""
+    },
+    "list requests (API)": {
+      "ok": false,
+      "detail": "API list timed out after 240s: /api/requests scans the full chain history from block 0 in 1000-block chunks (~5,280 eth_getLogs calls on testnet)"
+    },
+    "list requests (on-chain count, direct)": {
+      "ok": true,
+      "detail": "3 RequestCreated events since deploy block 5278635"
+    }
+  },
+  "failed": 1,
+  "at": "2026-12-09T12:47:45.983Z",
+  "notes": [
+    "Run: node scripts/verify-aevum.mjs, 9 Dec 2026 (evening, MYT). 12 of the 13 mirrored steps passed; the 13th (list via API) timed out after 240s.",
+    "The run crashed before writing this file: the fallback queryFilter used one eth_getLogs call over a >1000-block range and the RPC rejected it ('block range too large, max range: 1000'). Fixed in verify-aevum.mjs (chunked queries). This finalizer recovered the request records from chain events and wrote the file; it sent no transactions.",
+    "Finding: /api/requests scans from block 0 on every call, so the dashboard list does not complete on testnet. The three requests are confirmed Paid on-chain (see requests above)."
+  ]
+}
