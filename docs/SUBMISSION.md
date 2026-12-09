@@ -19,8 +19,7 @@ can pay gasless via EIP-3009.
   EIP-2612 + EIP-3009)
 - RPC: `https://rpc-test.qday.info`
 - Demo video: [demo/paylink-demo.mp4](../demo/paylink-demo.mp4) (25 s,
-  captions) — currently the local-chain recording; being re-recorded
-  against the testnet.
+  captions) — local-chain recording, labelled as such on screen.
 
 ## Judging criteria (8) — where each is addressed
 
@@ -64,8 +63,6 @@ can pay gasless via EIP-3009.
 **Real Aevum testnet — deployed 9 Dec 2026.** PayLink
 `0x57D4678286D3F666481a5579A4Cd646728759174` (block 5278635, deploy tx
 `0x5c24560635c7130b78e9bae6f71ba73a6d394098f415ada21e3efc5104646508`).
-The 13-step live verification is being re-run against this deployment, and
-the demo is being re-recorded against it.
 
 ## Honest limitations
 

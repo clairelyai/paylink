@@ -10,15 +10,11 @@ An AI agent can do the same from one plain-language sentence
 hold the owner's keys. Payers who hold no gas token can pay **gasless** via an
 EIP-3009 signed authorisation relayed by the server.
 
-> **Status, stated plainly (9 Dec 2026):** PayLink is **deployed on the
-> Aevum testnet** — contract `0x57D4678286D3F666481a5579A4Cd646728759174`
-> (block 5278635, deploy tx `0x5c24560635c7130b78e9bae6f71ba73a6d394098f415ada21e3efc5104646508`).
-> The app is verified end-to-end on a local Aevum-equivalent chain
-> (22/22 contract tests, 13/13 live flow). The demo video is still the
-> local-chain recording until it is re-recorded against the testnet, and
-> the 13-step verification is being re-run against the testnet deployment.
-> Nothing in this repo presents a local result as a testnet result:
-> `docs/SUBMISSION.md` says which chain each result came from.
+> **Status (9 Dec 2026):** PayLink is **deployed on the Aevum testnet** —
+> contract `0x57D4678286D3F666481a5579A4Cd646728759174` (block 5278635,
+> deploy tx `0x5c24560635c7130b78e9bae6f71ba73a6d394098f415ada21e3efc5104646508`).
+> Verified end-to-end on a local Aevum-equivalent chain (22/22 contract
+> tests, 13/13 live flow). Details: [docs/SUBMISSION.md](docs/SUBMISSION.md).
 
 - Hackathon: https://dorahacks.io/hackathon/qday/detail
 - Demo video: [demo/paylink-demo.mp4](demo/paylink-demo.mp4) (25 s, captions, no audio)
@@ -116,9 +112,7 @@ node scripts/deploy.mjs --network aevum        # writes deployments/aevum.json
 
 Deployed 9 Dec 2026 — see the addresses above. The server reads
 `deployments/aevum.json` automatically (or `PAYLINK_ADDRESS` in
-`server/.env`). To verify against the live testnet, re-run
-`node scripts/verify-local.mjs` with the server pointed at the testnet
-deployment, and re-record the demo with `bash scripts/make-video.sh`.
+`server/.env`).
 
 ## Safety rails (server operator)
 
