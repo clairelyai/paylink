@@ -100,6 +100,10 @@ mapping(address => mapping(address => AgentBudget)) public agentBudgets; // owne
 
 - No price oracle, no swaps, no fee logic — it moves exactly the requested
   amount of one stablecoin.
+- No ERC-4337 smart accounts: the scoped session is the on-chain agent
+  budget (balance + per-payment cap + expiry + revoke), which enforces the
+  same least-privilege bound — one agent, one funded amount, one cap per
+  payment, one expiry — without an account-abstraction dependency.
 - No ERC-8004 agent registry integration: the registry was not open for this
   challenge, so the name→address mapping lives in this contract instead.
 - No upgradeability / proxy: the contract is immutable once deployed.
@@ -160,6 +164,37 @@ These exist because the operator key can move money on the user's behalf:
    during development: `eth_getTransactionCount` lags by one after mining, so
    rapid sequential sends reused a nonce. (On a real chain the counter still
    protects against the same race.)
+
+### Failure handling & idempotency (verified behaviour)
+
+The judging criterion asks for retries, idempotency, and graceful
+async-failure handling. PayLink answers it in two layers:
+
+- **Server, before any broadcast.** `/api/agent/pay` and `/api/relay/pay`
+  read the request on-chain first and return 409 "request is not open" if
+  it is already Paid or Cancelled; an `inFlight` set returns 409 "payment
+  already in flight for this request" for a concurrent duplicate. Every
+  operator send is `staticCall`-simulated first — a reverting simulation
+  (over cap, expired budget, insufficient balance) is never broadcast, so
+  a failed attempt costs no gas and consumes no nonce (the nonce counter
+  only advances after a broadcast is accepted). Operator sends are
+  serialized through one promise queue (rail 6 above).
+- **Contract, on-chain.** `_checkPayable` requires status `Open` in `pay`,
+  `payWithAuthorization`, and `agentPay`; the status is set to `Paid`
+  before the token transfer, and every payment path is `nonReentrant`. A
+  payment can therefore settle at most once, and retrying a failed
+  submission is safe.
+- **Replay protection.** A gasless signature's EIP-3009 nonce is
+  `keccak256(requestId)`, so it is bound to one request and the token marks
+  it used after the first settlement — it cannot be replayed onto another
+  request (contract test "replayed authorization reverts"). The signature
+  window is capped at 1 hour, enforced both by the server (rejects
+  `validBefore` more than 1 hour out) and by the contract.
+- **Error surfacing.** A failed simulation or a 409 is returned as JSON
+  `{ error: ... }`; the frontend's `api()` throws on any non-2xx response
+  and every payment handler writes `"❌ " + message` into the result box
+  next to the form, so the user sees the reason (e.g. an over-cap
+  rejection) instead of a silent failure.
 
 ## Frontend — `app/` (vanilla JS, ~400 lines)
 

@@ -164,19 +164,35 @@ address, hold gas, and AI agents cannot pay at all without holding keys.
 PayLink makes a payment a shareable link and gives agents a capped budget
 instead of a key.
 
-**Business model:** free for individuals. Paid plans for the people who
-settle volume: merchants and agent operators pay a small fee per settled
-payment (or a monthly plan) for higher agent-budget limits, team workspaces
-and settlement reporting. The agent-budget primitive is the paid feature —
-it is what businesses need and individuals do not.
+**Business model:** free for individuals. The paying customers are
+merchants and agent operators: (1) agent operators who run AI agents that
+must pay for tools, data, or services — they pay for the budget primitive,
+because it is the only way to let an agent spend without handing it a key;
+(2) merchants, freelancers, and small sellers who invoice in stablecoin —
+they pay per settled payment (or a monthly plan) for higher agent-budget
+limits, team workspaces, and settlement reporting. The agent-budget
+primitive is the paid feature — it is what businesses need and individuals
+do not.
+
+**Who pays and why (distribution):** QDay mainnet builder program
+(participants get a fast track); agent frameworks (AgentKit / Eliza-style
+integrations, so an agent pays from a budget inside the framework it
+already runs in); merchant onboarding starting with freelancers and small
+sellers who already invoice in stablecoin.
+
+**Path to mainnet:** redeploy on QDay mainnet when it launches, swap tUSD8
+for the mainnet stablecoin, keep the same contract interface so demo links
+and the Docker image carry over.
+
+**Honest status:** pre-launch. No user interviews, waitlist, or paying
+users yet, and none are claimed. Validation so far is the challenge's own
+problem definition plus a working product on the real testnet — not market
+validation.
 
 **Roadmap:**
 - Now (Dec 2026): testnet live, public demo, Docker image, 12/13 live-flow
   verification on the real testnet.
-- Next: QDay mainnet builder program (participants get a fast track) —
-  redeploy on mainnet when it launches, swap tUSD8 for the mainnet
-  stablecoin, onboard the first merchants: freelancers and small sellers
-  who already invoice in stablecoin.
+- Next: mainnet redeployment and the first merchant onboarding (see above).
 - Later: recurring invoices and payroll (the same request primitive with a
   schedule), multi-stablecoin support, and a merchant dashboard.
 

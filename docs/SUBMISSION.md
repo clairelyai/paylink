@@ -21,7 +21,10 @@ can pay gasless via EIP-3009.
 - Demo video: [demo/paylink-demo.mp4](../demo/paylink-demo.mp4) (25 s,
   captions) — local-chain recording, labelled as such on screen.
 
-## Judging criteria (8) — where each is addressed
+## Judging criteria (7) — where each is addressed
+
+Per the official starter guide §6 (7 criteria, 100 points). Also: MIT
+licence, full public repo, no proprietary pieces.
 
 1. **UX / presentation** — four-tab app, no accounts, shareable `#/pay/<id>`
    links; demo video walks the whole flow in 25 s.
@@ -31,16 +34,56 @@ can pay gasless via EIP-3009.
    server rails, parser), this file.
 4. **Innovation** — payment links + AI-agent budgets + gasless EIP-3009 in one
    contract; deterministic NL→invoice with no LLM; agents never hold keys.
-5. **Technical quality / platform integration** — original dependency-free
-   Solidity for chain 44005 (Shanghai-only, legacy txs); 22 contract tests;
-   13-step live verification; tUSD8 EIP-2612/EIP-3009 used for gasless pay.
-6. **Real-world utility** — freelancers / small sellers get paid by link;
-   agents settle invoices inside a cap the owner controls.
+5. **Technical quality / platform integration** — the on-chain agent budget
+   *is* the scoped session: one agent, one balance, one per-payment cap, one
+   expiry, revocable by the owner at any time. PayLink does **not** use
+   ERC-4337 smart accounts; the same least-privilege bound is enforced by
+   the budget plus EIP-3009, without an account-abstraction dependency.
+   Idempotency and failure handling are two layers (see ARCHITECTURE.md,
+   "Failure handling & idempotency"): the server checks the request is
+   still Open and rejects a payment already in flight (409), simulates
+   with `staticCall` before broadcasting, and serializes operator sends
+   through a nonce queue; the contract re-checks `Open` status, marks the
+   request Paid before transferring, and is `nonReentrant`. A gasless
+   signature's nonce is bound to its request id, so it cannot be replayed
+   onto another request (contract test "replayed authorization reverts").
+   Evidence: 22/22 contract tests; 12/13 live-flow verification on the
+   real testnet (see below).
+6. **Real-world utility** — see "Who pays and why" below. Pre-launch: no
+   user interviews, waitlist, or paying users yet; the validation so far is
+   the challenge's own problem definition plus this working testnet product.
 7. **Safety / trust / controls** — per-payment caps, expiries, revoke+refund,
    designated payer, 1-hour signature window, operator allowlist, simulate
    before send, rate limits, daily cap (see ARCHITECTURE.md).
-8. **Ecosystem contribution (open source)** — MIT licence, full repo, no
-   proprietary pieces.
+
+## Who pays and why (pre-launch, honest)
+
+**Audience.** (1) Agent operators — people running AI agents that need to
+pay for tools, data, or services without handing the agent a wallet key.
+(2) Merchants, freelancers, and small sellers who already invoice in
+stablecoin and want a shareable link instead of a pasted address. (3) Any
+payer who holds no gas token and still needs to settle.
+
+**Why they would pay.** Free for individuals. Merchants and agent operators
+pay per settled payment (or a monthly plan) for higher agent-budget limits,
+team workspaces, and settlement reporting. The agent-budget primitive is
+the paid feature — it is what businesses need and individuals do not.
+
+**Distribution.** QDay mainnet builder program (participants get a fast
+track); agent frameworks (AgentKit / Eliza-style integrations, so an agent
+pays from a budget inside the framework it already runs in); merchant
+onboarding starting with freelancers and small sellers who already invoice
+in stablecoin.
+
+**Path to mainnet.** Redeploy on QDay mainnet when it launches, swap tUSD8
+for the mainnet stablecoin, keep the same contract interface so demo links
+and the Docker image carry over.
+
+**What is not claimed.** This is pre-launch. There are no user interviews,
+no waitlist, and no paying users yet, and none are claimed. The problem
+validation so far is the challenge's own problem definition (the starter
+guide's tracks and criteria) plus a working product on the real testnet
+with real transactions — not market validation.
 
 ## Verified results — and which chain they came from
 
@@ -76,9 +119,12 @@ evening: the scan now starts from the deploy block (5278635, read from
 
 ## Honest limitations
 
-- The demo video is currently recorded on a local chain, not the real
-  testnet. It is labelled as such on screen; it will be re-recorded
-  against the testnet before submission.
+- The 25 s demo video in this repo is recorded on a local chain, not the
+  real testnet, and is labelled as such on screen. The submission video is
+  being cut from real testnet footage (agent flow, gasless payment, and a
+  cap-rejection edge case) and is not yet final.
+- No ERC-4337 smart accounts: the scoped session is the on-chain agent
+  budget (see criterion 5 above).
 - No mainnet value is involved anywhere; all tokens are test tokens.
 - The NL parser is deterministic pattern-matching, not an LLM — it handles
   the common phrasings ("pay X N USDC for Y") and reports low confidence
