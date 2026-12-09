@@ -1,5 +1,6 @@
 node_modules/
 server/.env
 deployments/*.key
+pages-deploy/dist/
 *.log
 .DS_Store

@@ -55,6 +55,23 @@ function loadPayLinkAddress() {
   return null;
 }
 const PAYLINK_ADDRESS = loadPayLinkAddress();
+
+// Dashboard scan start: the contract cannot exist before its deploy block,
+// so scanning from there (instead of block 0) keeps /api/requests fast on
+// testnet, where the chain is already past block 5.2M.
+function loadDeployBlock() {
+  for (const net of ["aevum", "local"]) {
+    const p = path.join(ROOT, "deployments", `${net}.json`);
+    if (existsSync(p)) {
+      try {
+        const n = JSON.parse(readFileSync(p, "utf8")).blockNumber;
+        if (Number.isInteger(n)) return n;
+      } catch { /* ignore */ }
+    }
+  }
+  return 0;
+}
+const DEPLOY_BLOCK = loadDeployBlock();
 const ABI = JSON.parse(readFileSync(path.join(__dirname, "paylink-abi.json"), "utf8"));
 
 const provider = new ethers.JsonRpcProvider(RPC_URL);
@@ -219,7 +236,7 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname === "/api/requests" && req.method === "GET") {
       if (!requireLink(res)) return;
       const address = (url.query?.address || url.searchParams.get("address") || "").toLowerCase();
-      const fromBlock = 0;
+      const fromBlock = DEPLOY_BLOCK;
       const latest = await provider.getBlockNumber();
       const out = [];
       // Aevum caps eth_getLogs at 1,000 blocks: read in chunks.

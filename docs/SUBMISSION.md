@@ -68,9 +68,11 @@ The 13-step live flow (`node scripts/verify-aevum.mjs`, amounts scaled to the
 names, NL parse ×3, agent budget, agent invoice + agentPay, direct pay,
 gasless EIP-3009 relay, all three requests Paid on-chain
 ([deployments/verification-aevum.json](../deployments/verification-aevum.json)).
-The one failure is the dashboard list: `/api/requests` scans the full chain
+The one failure is the dashboard list: `/api/requests` scanned the full chain
 history from block 0 and did not finish within 240 s on testnet; the three
-requests are confirmed Paid by direct on-chain query instead.
+requests are confirmed Paid by direct on-chain query instead. Fixed the same
+evening: the scan now starts from the deploy block (5278635, read from
+`deployments/aevum.json`) and returns the 3 requests in ~2.5 s.
 
 ## Honest limitations
 

@@ -62,8 +62,15 @@
     try {
       config = await api("/api/config");
     } catch (e) {
-      $("configLine").textContent = "Server API unreachable — start the PayLink server (see README).";
-      return;
+      // Static hosting (public demo): no server, so fall back to the
+      // testnet addresses in config.json. Wallet flows work; the Agent
+      // console, dashboard list and gasless relay need the server (README).
+      try {
+        config = await (await fetch("config.json")).json();
+      } catch (e2) {
+        $("configLine").textContent = "Server API unreachable — start the PayLink server (see README).";
+        return;
+      }
     }
     const linkAddr = config.payLink;
     $("configLine").innerHTML = linkAddr
@@ -202,6 +209,23 @@
   });
 
   // ---- pay ------------------------------------------------------------
+  // Read one request: prefer the server, fall back to a direct chain read
+  // so the public static demo works without a server.
+  async function readRequest(id) {
+    try {
+      return await api(`/api/request/${id}`);
+    } catch (e) {
+      const ro = linkRead || new ethers.Contract(config.payLink, window.PAYLINK_ABI, new ethers.JsonRpcProvider(RPC_URL));
+      const r = await ro.getRequest(id);
+      if (r.creator === ethers.ZeroAddress) throw new Error("request not found");
+      return {
+        id, creator: r.creator, payee: r.payee, payer: r.payer,
+        amount: r.amount.toString(), amountDisplay: (Number(r.amount) / 1e6).toString(),
+        expiry: Number(r.expiry), status: Number(r.status),
+      };
+    }
+  }
+
   async function loadRequest() {
     const id = $("payId").value.trim();
     if (!/^0x[0-9a-fA-F]{64}$/.test(id)) {
@@ -209,7 +233,7 @@
       return;
     }
     try {
-      const data = await api(`/api/request/${id}`);
+      const data = await readRequest(id);
       currentPayId = id;
       const status = ["Open", "Paid", "Cancelled"][data.status];
       const expiry = data.expiry ? new Date(data.expiry * 1000).toLocaleString() : "never";
@@ -229,7 +253,7 @@
   $("approvePayBtn").addEventListener("click", async () => {
     if (!needWallet() || !currentPayId) return;
     try {
-      const data = await api(`/api/request/${currentPayId}`);
+      const data = await readRequest(currentPayId);
       const tx = await token.approve(config.payLink, data.amount, { type: 0 });
       setResult("payResult", `Approving… tx ${txLink(tx.hash)}`);
       await tx.wait();
