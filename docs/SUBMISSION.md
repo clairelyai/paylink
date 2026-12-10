@@ -18,8 +18,6 @@ can pay gasless via EIP-3009.
 - tUSD8: `0x456569838f1d43009A91ebA4263147Afd7233483` (6 decimals,
   EIP-2612 + EIP-3009)
 - RPC: `https://rpc-test.qday.info`
-- Demo video: [demo/paylink-demo.mp4](../demo/paylink-demo.mp4) (25 s,
-  captions) — local-chain recording, labelled as such on screen.
 
 ## Judging criteria (7) — where each is addressed
 
@@ -27,9 +25,9 @@ Per the official starter guide §6 (7 criteria, 100 points). Also: MIT
 licence, full public repo, no proprietary pieces.
 
 1. **UX / presentation** — four-tab app, no accounts, shareable `#/pay/<id>`
-   links; demo video walks the whole flow in 25 s.
-2. **Demo clarity** — the video shows one continuous story (parse → invoice →
-   agent pay → Paid), each step captioned; every step is a real transaction.
+   links, and clear payment statuses.
+2. **Demo clarity** — the video in the DoraHacks submission shows the Aevum
+   testnet agent payment, a gasless settlement, and an over-cap rejection.
 3. **Documentation** — README (run/test/deploy), ARCHITECTURE (contract,
    server rails, parser), this file.
 4. **Innovation** — payment links + AI-agent budgets + gasless EIP-3009 in one
@@ -100,8 +98,6 @@ with real transactions — not market validation.
 - Local deployment: PayLink `0x4c7100f7Aa1d5c49389611355367B7e67F51cDbE`
   (deploy tx `0x4cef148608c4c329260e9655be0d7d6e0ff9c63905773ce6ab46522e58aba9d8`),
   MockUSD8 `0x012AbC31D47c73196B62FBF779eC557DA31833F4`.
-- Demo video: recorded against this local chain with the real UI and real
-  transactions; the title card says so.
 
 **Real Aevum testnet — deployed 9 Dec 2026, verified the same evening.**
 PayLink `0x57D4678286D3F666481a5579A4Cd646728759174` (block 5278635, deploy tx
@@ -119,10 +115,6 @@ evening: the scan now starts from the deploy block (5278635, read from
 
 ## Honest limitations
 
-- The 25 s demo video in this repo is recorded on a local chain, not the
-  real testnet, and is labelled as such on screen. The submission video is
-  being cut from real testnet footage (agent flow, gasless payment, and a
-  cap-rejection edge case) and is not yet final.
 - No ERC-4337 smart accounts: the scoped session is the on-chain agent
   budget (see criterion 5 above).
 - No mainnet value is involved anywhere; all tokens are test tokens.
