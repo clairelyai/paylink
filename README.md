@@ -4,10 +4,9 @@
 
 PayLink lets anyone create a stablecoin payment request on the Aevum testnet,
 share it as a link, and get paid in **tUSD8** — no account, no app install.
-An AI agent can do the same from one plain-language sentence
-("pay Alice 50 USDC for design work"), and can settle invoices from a
-**capped agent budget** the owner funds, revokes, and refunds. Agents never
-hold the owner's keys. Payers who hold no gas token can pay **gasless** via an
+The agent workflow turns a plain-language instruction into an invoice and
+can settle it from a **capped budget**. The owner funds the budget, sets a
+per-payment cap and expiry, and can revoke it to recover unused funds. Payers who hold no gas token can pay **gasless** via an
 EIP-3009 signed authorisation relayed by the server.
 
 > **Status (9 Dec 2026):** PayLink is **deployed on the Aevum testnet** —
@@ -26,7 +25,6 @@ EIP-3009 signed authorisation relayed by the server.
   faucet. The public demo runs the frontend only: create / pay / view-by-link
   work in the browser; the Agent console, "My links" list and gasless relay
   need the server (Docker or local, below).
-- Demo video: [demo/paylink-demo.mp4](demo/paylink-demo.mp4) (25 s, captions, no audio)
 - License: MIT
 
 ## What it does
@@ -159,15 +157,14 @@ flow), Native AI Assistants (plain-language invoices + capped agent
 budgets), Confirmation of Payee (the name registry: pay `alice`, not
 `0x…`, and the registry confirms the payee before you pay).
 
-**Why this exists:** getting paid in stablecoin is still awkward — paste an
-address, hold gas, and AI agents cannot pay at all without holding keys.
-PayLink makes a payment a shareable link and gives agents a capped budget
-instead of a key.
+**Why this exists:** freelancers can share a payment request with the amount
+and recipient already filled in. Agent operators can delegate payments from
+a funded budget with a per-payment cap, an expiry, and owner-controlled
+revocation.
 
 **Business model:** free for individuals. The paying customers are
 merchants and agent operators: (1) agent operators who run AI agents that
-must pay for tools, data, or services — they pay for the budget primitive,
-because it is the only way to let an agent spend without handing it a key;
+must pay for tools, data, or services and want to limit delegated spending;
 (2) merchants, freelancers, and small sellers who invoice in stablecoin —
 they pay per settled payment (or a monthly plan) for higher agent-budget
 limits, team workspaces, and settlement reporting. The agent-budget
