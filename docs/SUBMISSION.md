@@ -19,41 +19,6 @@ can pay gasless via EIP-3009.
   EIP-2612 + EIP-3009)
 - RPC: `https://rpc-test.qday.info`
 
-## Judging criteria (7) — where each is addressed
-
-Per the official starter guide §6 (7 criteria, 100 points). Also: MIT
-licence, full public repo, no proprietary pieces.
-
-1. **UX / presentation** — four-tab app, no accounts, shareable `#/pay/<id>`
-   links, and clear payment statuses.
-2. **Demo clarity** — the video in the DoraHacks submission shows the Aevum
-   testnet agent payment, a gasless settlement, and an over-cap rejection.
-3. **Documentation** — README (run/test/deploy), ARCHITECTURE (contract,
-   server rails, parser), this file.
-4. **Innovation** — payment links + AI-agent budgets + gasless EIP-3009 in one
-   contract; deterministic NL→invoice with no LLM; agents never hold keys.
-5. **Technical quality / platform integration** — the on-chain agent budget
-   *is* the scoped session: one agent, one balance, one per-payment cap, one
-   expiry, revocable by the owner at any time. PayLink does **not** use
-   ERC-4337 smart accounts; the same least-privilege bound is enforced by
-   the budget plus EIP-3009, without an account-abstraction dependency.
-   Idempotency and failure handling are two layers (see ARCHITECTURE.md,
-   "Failure handling & idempotency"): the server checks the request is
-   still Open and rejects a payment already in flight (409), simulates
-   with `staticCall` before broadcasting, and serializes operator sends
-   through a nonce queue; the contract re-checks `Open` status, marks the
-   request Paid before transferring, and is `nonReentrant`. A gasless
-   signature's nonce is bound to its request id, so it cannot be replayed
-   onto another request (contract test "replayed authorization reverts").
-   Evidence: 22/22 contract tests; 12/13 live-flow verification on the
-   real testnet (see below).
-6. **Real-world utility** — see "Who pays and why" below. Pre-launch: no
-   user interviews, waitlist, or paying users yet; the validation so far is
-   the challenge's own problem definition plus this working testnet product.
-7. **Safety / trust / controls** — per-payment caps, expiries, revoke+refund,
-   designated payer, 1-hour signature window, operator allowlist, simulate
-   before send, rate limits, daily cap (see ARCHITECTURE.md).
-
 ## Who pays and why (pre-launch, honest)
 
 **Audience.** (1) Agent operators — people running AI agents that need to
@@ -116,7 +81,7 @@ evening: the scan now starts from the deploy block (5278635, read from
 ## Honest limitations
 
 - No ERC-4337 smart accounts: the scoped session is the on-chain agent
-  budget (see criterion 5 above).
+  budget.
 - No mainnet value is involved anywhere; all tokens are test tokens.
 - The NL parser is deterministic pattern-matching, not an LLM — it handles
   the common phrasings ("pay X N USDC for Y") and reports low confidence
